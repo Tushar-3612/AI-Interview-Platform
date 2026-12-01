@@ -25,7 +25,6 @@ import toast from "react-hot-toast";
 
 const NAV_ITEMS = [
   { label: "Home", path: "/dashboard", icon: Home },
-  { label: "NPTEL Assignment", path: "/nptel-assignment", icon: GraduationCap },
   { label: "My Tests", path: "/tests", icon: ClipboardList },
   { label: "Aptitude Round", path: "/aptitude", icon: BrainCircuit },
   { label: "Coding Round", path: "/coding-round", icon: Code2 },
@@ -36,6 +35,7 @@ const NAV_ITEMS = [
   { label: "Placement", path: "/placement-dashboard", icon: Compass },
   { label: "About", path: "/about", icon: HelpCircle },
   { label: "Contact", path: "/contact", icon: MessageSquare },
+  { label: "NPTEL Assignment", path: "/nptel-assignment", icon: GraduationCap },
 ];
 
 export default function StudentSidebar({
