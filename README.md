@@ -21,6 +21,15 @@
 
 ---
 
+
+## PrepHire — project overview
+
+PrepHire helps engineering students practice technical interviews and placement assessments, and gives educators tools to manage assessments and review candidate progress. It combines resume-based AI interviews, coding exercises, aptitude practice, and assessment management in one platform.
+
+**[Visit the deployed application](https://ai-interview-platform-pearl-five.vercel.app)** · [Local setup](#20-installation--setup-guide) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
+
+The repository's original source code is available under the [MIT License](LICENSE). Third-party materials retain their respective licenses; personal information, private data, and credentials are not licensed for reuse. Please use synthetic data for development and contributions.
+
 ## 📋 Table of Contents
 
 - [1. Platform Overview](#1-platform-overview)
@@ -576,7 +585,7 @@ ai-interview-engine/
 ## 20. Installation & Setup Guide
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or higher (v22.x recommended)
+- **Node.js**: v22.x (recommended for the current frontend toolchain)
 - **npm**: v9.0.0 or higher
 - **MongoDB**: Local MongoDB instance or MongoDB Atlas URI
 
@@ -598,7 +607,7 @@ cd ..
 ```
 
 ### 3. Configure Environment Variables
-Create a `.env` file in the root directory (see [Environment Variable Configuration](#21-environment-variable-configuration)).
+Copy the provided [`.env.example`](.env.example) to `.env` in the root directory and fill in your own local values (see [Environment Variable Configuration](#21-environment-variable-configuration)). Never commit the populated file. Copy [`frontend/.env.example`](frontend/.env.example) to `frontend/.env` if you need to configure the frontend API URL.
 
 ### 4. Launch Development Servers
 ```bash
@@ -612,9 +621,7 @@ npm run dev
 
 ### 5. Access the Platform
 - **Student & Admin Login**: `http://localhost:5173`
-- **Default System Admin Credentials**:
-  - **Email**: `sanjivani@admin.org.in`
-  - **Password**: `Admin@123`
+- **Administrator setup**: Provision an administrator through an authorized, secure setup process and use a unique strong password. Never share administrator credentials or enable a shared default account in a deployed environment.
 
 ---
 
@@ -626,11 +633,11 @@ Create a `.env` file in the project root with the following keys:
 | :--- | :--- | :---: | :--- |
 | `PORT` | Express server port | No (Default: 5000) | `5000` |
 | `MONGO_URI` | MongoDB connection string | **Yes** | `mongodb+srv://<user>:<password>@cluster.mongodb.net/ai_interview` |
-| `JWT_SECRET` | Secret for signing JWT authentication tokens | **Yes** | `your_super_secret_jwt_key_2026` |
+| `JWT_SECRET` | Secret for signing JWT authentication tokens | **Yes** | `<generate-a-unique-random-secret>` |
 | `AI_PROVIDER` | Active AI provider flag | **Yes** | `groq` |
-| `AI_API_KEY` | Primary Groq API Key (starts with `gsk_`) | **Yes** | `gsk_xxxxxxxxxxxxxxxxxxxx` |
+| `AI_API_KEY` | Primary Groq API Key (starts with `gsk_`) | **Yes** | `<your-provider-api-key>` |
 | `AI_MODEL` | Groq LLM model identifier | **Yes** | `llama-3.3-70b-versatile` |
-| `GEMINI_API_KEY` | Google Gemini API key for GenAI SDK | Optional | `AIzaSyxxxxxxxxxxxxxxxxxxxx` |
+| `GEMINI_API_KEY` | Google Gemini API key for GenAI SDK | Optional | `<your-gemini-api-key>` |
 | `MOCK_INTERVIEW_API_KEY` | Dedicated key for Celebal & Wipro tracks | Optional | `gsk_xxxxxxxxxxxxxxxxxxxx` |
 | `MOCK_INTERVIEW_API_KEY2`| Dedicated key for Capgemini, Deloitte, Infosys | Optional | `gsk_xxxxxxxxxxxxxxxxxxxx` |
 | `TCS_MOCK_KEY` | Dedicated key for TCS track | Optional | `gsk_xxxxxxxxxxxxxxxxxxxx` |
@@ -639,7 +646,7 @@ Create a `.env` file in the project root with the following keys:
 | `JUDGE0_API_URL` | Judge0 code compilation endpoint | Optional | `https://judge0-ce.p.rapidapi.com` |
 | `SMTP_HOST` | SMTP server host for OTP & report delivery | Optional | `smtp.gmail.com` |
 | `SMTP_PORT` | SMTP server port | Optional | `587` |
-| `SMTP_USER` | SMTP username / email address | Optional | `placement@sanjivani.edu.in` |
+| `SMTP_USER` | SMTP username / email address | Optional | `<your-test-email-address>` |
 | `SMTP_PASS` | SMTP password / App password | Optional | `your_app_password` |
 | `FRONTEND_URL` | Production Frontend Origin for CORS | **Yes (Prod)** | `https://your-app.vercel.app` |
 
@@ -689,7 +696,7 @@ Create a `.env` file in the project root with the following keys:
    - **Install Command**: `npm install`
 4. **Environment Variables**:
    - `VITE_API_URL`: `https://your-backend-service.onrender.com`
-5. **SPA Routing**: Handled automatically via [frontend/vercel.json](file:///c:/Users/Tushar%20Nagare/Basic%20To%20Advance/Projects/Final_year_Project/ai-interview-engine/frontend/vercel.json) rewrite rules (`/(.*) -> /index.html`).
+5. **SPA Routing**: Handled automatically via [frontend/vercel.json](frontend/vercel.json) rewrite rules (`/(.*) -> /index.html`).
 
 ---
 
@@ -701,16 +708,10 @@ The repository includes test suites and build verification commands:
 # 1. Verify Frontend Production Build
 npm --prefix frontend run build
 
-# 2. Validate Question Banks Across All 9 Companies
-node backend/scripts/companyMock/testInfosysQuestionBank.js
-node backend/scripts/companyMock/testDeloitteQuestionBank.js
-node backend/scripts/companyMock/testCognizantQuestionBank.js
-node backend/scripts/companyMock/testCapgeminiQuestionBank.js
-node backend/scripts/companyMock/testBenchmarkQuestionBank.js
-node backend/scripts/testAccentureQuestionBank.js
-node backend/scripts/testTcsQuestionBank.js
+# 2. Verify frontend lint
+npm --prefix frontend run lint
 
-# 3. Test SMTP Email Delivery
+# 3. Test SMTP email delivery (optional; only with a test mailbox)
 node backend/scripts/testSmtp.js
 ```
 

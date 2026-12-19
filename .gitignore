@@ -14,3 +14,18 @@ answer.csv
 interviews.csv
 result.csv
 user.csv
+
+# Allow safe example configurations, never live environment files
+!.env.example
+!**/.env.example
+
+# Generated exports and sensitive local artifacts
+backend/exports/
+backend/modules/administration/exports/
+answers.csv
+results.csv
+users.csv
+*.pem
+*.key
+*.p12
+*.pfx
